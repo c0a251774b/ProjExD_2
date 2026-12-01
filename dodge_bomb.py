@@ -16,6 +16,9 @@ DELTA = {
 
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
+def check_bound(rct :pg.Rect) -> tuple[bool, bool]:
+    return (rct.right <= WIDTH and rct.left >= 0, rct.top >= 0 and rct.bottom <= HEIGHT)
+
 
 def main():
     pg.display.set_caption("逃げろ！こうかとん")
@@ -38,7 +41,7 @@ def main():
     tmr = 0
 
     vx = 5 
-    vy = +5
+    vy = 5
     
     while True:
         for event in pg.event.get():
@@ -57,8 +60,19 @@ def main():
 
         kk_rct.move_ip(sum_mv)
         screen.blit(kk_img, kk_rct)
+        
+        kk_in = all(check_bound(kk_rct))
+        if not kk_in:
+            kk_rct.move_ip(-sum_mv[0], -sum_mv[1])
 
         bb_rct.move_ip(vx, vy)
+
+        bb_in =check_bound(bb_rct)
+        if not bb_in[0]:
+            vx *= -1
+
+        if not bb_in[1]:
+            vy *= -1
         
         pg.display.update()
         tmr += 1
