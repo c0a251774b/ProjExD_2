@@ -73,6 +73,9 @@ def main():
 
         if not bb_in[1]:
             vy *= -1
+
+        if kk_rct.colliderect(bb_rct):
+            return
         
         pg.display.update()
         tmr += 1
