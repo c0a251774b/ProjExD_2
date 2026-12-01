@@ -1,3 +1,4 @@
+import math
 import os
 import sys
 import time
@@ -63,18 +64,24 @@ def get_kk_imgs() -> dict[tuple[int, int], pg.Surface]:
     kk_img_r = pg.transform.flip(kk_img_l, True, False)
         
     kk_dict = {
-        (0, 0):   pg.transform.rotozoom(kk_img_l, 0, 0.9),    #キー押下なし（左向き）
-        (-5, 0):  pg.transform.rotozoom(kk_img_l, 0, 0.9),    #左
+        (0, 0): pg.transform.rotozoom(kk_img_l, 0, 0.9),  #キー押下なし（左向き）
+        (-5, 0): pg.transform.rotozoom(kk_img_l, 0, 0.9),  #左
         (-5, -5): pg.transform.rotozoom(kk_img_l, -45, 0.9),  #左上
-        (0, -5):  pg.transform.rotozoom(kk_img_r, 90, 0.9),   #上
-        (+5, -5): pg.transform.rotozoom(kk_img_r, 45, 0.9),   #右上
-        (+5, 0):  pg.transform.rotozoom(kk_img_r, 0, 0.9),    #右
+        (0, -5): pg.transform.rotozoom(kk_img_r, 90, 0.9),  #上
+        (+5, -5): pg.transform.rotozoom(kk_img_r, 45, 0.9),  #右上
+        (+5, 0): pg.transform.rotozoom(kk_img_r, 0, 0.9),  #右
         (+5, +5): pg.transform.rotozoom(kk_img_r, -45, 0.9),  #右下
-        (0, +5):  pg.transform.rotozoom(kk_img_r, -90, 0.9),  #下
-        (-5, +5): pg.transform.rotozoom(kk_img_l, 45, 0.9),   #左下
+        (0, +5): pg.transform.rotozoom(kk_img_r, -90, 0.9),  #下
+        (-5, +5): pg.transform.rotozoom(kk_img_l, 45, 0.9),  #左下
     }
 
     return kk_dict
+
+# def calc_orientation(org: pg.Rect, dst: pg.Rect, current_xy: tuple[float, float]) -> tuple[float, float]:
+#     def_x = dst.centerx - org.centerx
+#     def_y = dst.centery - org.centery
+
+#     norm = math.sqrt(def_x**2 + def_y**2)
     
 
 def main():
