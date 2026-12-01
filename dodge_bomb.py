@@ -1,5 +1,6 @@
 import os
 import sys
+import time
 from random import randint
 
 import pygame as pg
@@ -19,6 +20,29 @@ os.chdir(os.path.dirname(os.path.abspath(__file__)))
 def check_bound(rct :pg.Rect) -> tuple[bool, bool]:
     return (rct.right <= WIDTH and rct.left >= 0, rct.top >= 0 and rct.bottom <= HEIGHT)
 
+def gameover(screen: pg.Surface) -> None:
+    """ゲームオーバー画面の表示をする関数"""
+    gameover_bg = pg.Surface((WIDTH, HEIGHT))
+    pg.draw.rect(gameover_bg, (0, 0, 0), (0, 0, WIDTH, HEIGHT))
+
+    gameover_bg.set_alpha(200)
+
+    #文字の処理
+    gameover_str = pg.font.Font(None, 80)
+    txt = gameover_str.render("GAME OVER!", True, (255, 255, 255))
+    txt_rect = txt.get_rect()
+    txt_rect.center = WIDTH // 2, HEIGHT // 2
+    gameover_bg.blit(txt, txt_rect)
+
+    #こうかとんの表示
+    sad_kk = pg.image.load("fig/8.png")
+    gameover_bg.blit(sad_kk, (txt_rect.left - 50, txt_rect.top))
+    gameover_bg.blit(sad_kk, (txt_rect.right + 10, txt_rect.top))
+
+    screen.blit(gameover_bg, (0, 0))
+    
+    pg.display.update()
+    time.sleep(5)
 
 def main():
     pg.display.set_caption("逃げろ！こうかとん")
@@ -75,7 +99,8 @@ def main():
             vy *= -1
 
         if kk_rct.colliderect(bb_rct):
-            return
+            gameover(screen)
+            return None
         
         pg.display.update()
         tmr += 1
