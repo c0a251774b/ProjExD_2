@@ -18,6 +18,7 @@ DELTA = {
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
 def check_bound(rct :pg.Rect) -> tuple[bool, bool]:
+    """Rectが画面内にあるかの判定"""
     return (rct.right <= WIDTH and rct.left >= 0, rct.top >= 0 and rct.bottom <= HEIGHT)
 
 def gameover(screen: pg.Surface) -> None:
@@ -44,6 +45,20 @@ def gameover(screen: pg.Surface) -> None:
     pg.display.update()
     time.sleep(5)
 
+def calc_bb_imgs() -> tuple[list[pg.Surface], list[int]]:
+    bb_imgs = []
+    
+    for r in range(1, 11):
+        bb_img = pg.Surface((20*r, 20*r))
+        pg.draw.circle(bb_img, (255, 0, 0), (10*r, 10*r), 10*r)
+        bb_img.set_colorkey((0, 0, 0))
+        bb_imgs.append(bb_img)
+    
+    bb_accs = [a * 0.5 for a in range(1, 11)]
+
+    return (bb_imgs, bb_accs)
+    
+
 def main():
     pg.display.set_caption("逃げろ！こうかとん")
     screen = pg.display.set_mode((WIDTH, HEIGHT))
@@ -66,8 +81,15 @@ def main():
 
     vx = 5 
     vy = 5
+
+    img_lst, accs_lst = calc_bb_imgs()
     
     while True:
+        avx = vx*accs_lst[min(tmr//500, 9)]
+        bb_img = img_lst[min(tmr//500, 9)]
+        bb_rct.width = bb_img.get_rect().width
+        bb_rct.height = bb_img.get_rect().height
+
         for event in pg.event.get():
             if event.type == pg.QUIT: 
                 return
@@ -89,7 +111,7 @@ def main():
         if not kk_in:
             kk_rct.move_ip(-sum_mv[0], -sum_mv[1])
 
-        bb_rct.move_ip(vx, vy)
+        bb_rct.move_ip(avx, vy)
 
         bb_in =check_bound(bb_rct)
         if not bb_in[0]:
