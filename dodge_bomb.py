@@ -47,6 +47,7 @@ def gameover(screen: pg.Surface) -> None:
     time.sleep(5)
 
 def calc_bb_imgs() -> tuple[list[pg.Surface], list[int]]:
+    """爆弾の段階を管理する関数"""
     bb_imgs = []
     
     for r in range(1, 11):
@@ -60,6 +61,7 @@ def calc_bb_imgs() -> tuple[list[pg.Surface], list[int]]:
     return (bb_imgs, bb_accs)
 
 def get_kk_imgs() -> dict[tuple[int, int], pg.Surface]:
+    """こうかとんの向きimgを返す辞書を返す関数"""
     kk_img_l = pg.transform.rotozoom(pg.image.load("fig/3.png"), 0, 0.9)
     kk_img_r = pg.transform.flip(kk_img_l, True, False)
         
@@ -77,6 +79,7 @@ def get_kk_imgs() -> dict[tuple[int, int], pg.Surface]:
 
     return kk_dict
 
+#実装が間に合わなかった
 # def calc_orientation(org: pg.Rect, dst: pg.Rect, current_xy: tuple[float, float]) -> tuple[float, float]:
 #     def_x = dst.centerx - org.centerx
 #     def_y = dst.centery - org.centery
