@@ -107,8 +107,7 @@ def main():
     clock = pg.time.Clock()
     tmr = 0
 
-    vx = 5 
-    vy = 5
+    vx, vy = 5, 5 
 
     img_lst, accs_lst = calc_bb_imgs()
     kk_dict = get_kk_imgs()
